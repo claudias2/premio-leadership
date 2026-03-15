@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inicializando...</title>
+
+<style>
+
+body{
+background:#050505;
+color:#00ffff;
+font-family:monospace;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+margin:0;
+text-align:center;
+}
+
+#terminal{
+font-size:20px;
+white-space:pre-line;
+}
+
+.neon{
+font-size:40px;
+color:#00ffff;
+text-shadow:
+0 0 5px #00ffff,
+0 0 10px #00ffff,
+0 0 20px #00ffff,
+0 0 40px #00ffff;
+animation:flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker{
+0%{opacity:1}
+100%{opacity:0.85}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<script>
+
+const lines = [
+"Inicializando sistema...",
+"Loading programmer_award.exe",
+"",
+"Verificando habilidades...",
+"✔ Código limpo",
+"✔ Criatividade",
+"✔ Lógica avançada",
+"",
+"🏆 PRÊMIO DESBLOQUEADO",
+"",
+"Parabéns!",
+"Parabéns por receber o prêmio de Leadership."
+];
+
+let i = 0;
+let j = 0;
+let currentLine = "";
+const speed = 40;
+
+function type(){
+
+if(i < lines.length){
+
+if(j < lines[i].length){
+
+currentLine += lines[i][j];
+document.getElementById("terminal").innerHTML =
+lines.slice(0,i).join("<br>") + "<br>" + currentLine;
+
+j++;
+
+setTimeout(type, speed);
+
+}else{
+
+currentLine="";
+j=0;
+i++;
+
+setTimeout(type,400);
+
+}
+
+}else{
+
+document.getElementById("terminal").innerHTML +=
+'<br><br><span class="neon">🏆 PARABÉNS PELO PRÊMIO DE LEADERSHIP</span>';
+
+}
+
+}
+
+type();
+
+</script>
+
+</body>
+</html>
